@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🦆 RETRO DUCK HUNT</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen" class="screen active">
+    <div class="screen-content">
+        <div class="screen-header">
+            <h1 class="title">🦆 RETRO DUCK HUNT 🦆</h1>
+            <p class="subtitle">AI HAND GESTURE EDITION</p>
+            <div class="title-accent"></div>
+        </div>
+
+        <div class="screen-body">
+            <div class="instructions-section">
+                <div class="section-header">HOW TO PLAY</div>
+                <div class="instructions-grid">
+                    <div class="instruction-card">
+                        <div class="instruction-icon">👉</div>
+                        <div class="instruction-text">Point with<br>your index finger</div>
+                    </div>
+                    <div class="instruction-card">
+                        <div class="instruction-icon">🤏</div>
+                        <div class="instruction-text">Pinch to<br>shoot ducks</div>
+                    </div>
+                    <div class="instruction-card">
+                        <div class="instruction-icon">🎯</div>
+                        <div class="instruction-text">3 misses =<br>game over</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="section-header">DUCK TYPES</div>
+                <div class="duck-types">
+                    <div class="duck-type-item">
+                        <span class="duck-color blue"></span>
+                        <span class="duck-text">Blue Duck: 100 pts</span>
+                    </div>
+                    <div class="duck-type-item">
+                        <span class="duck-color green"></span>
+                        <span class="duck-text">Green Duck: 150 pts (Lvl 3+)</span>
+                    </div>
+                    <div class="duck-type-item">
+                        <span class="duck-color red"></span>
+                        <span class="duck-text">Red Duck: 200 pts (Lvl 5+)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <div class="feature-item">✨ Hand gesture recognition</div>
+                <div class="feature-item">🎮 Progressive difficulty</div>
+                <div class="feature-item">📊 Real-time scoring</div>
+                <div class="feature-item">🔊 8-bit sound effects</div>
+            </div>
+        </div>
+
+        <div class="screen-footer">
+            <button id="startBtn" class="btn-start">
+                <span class="btn-text">START GAME</span>
+                <span class="btn-shine"></span>
+            </button>
+            <p class="disclaimer">📷 Requires camera access • Best on Chrome</p>
+        </div>
+    </div>
+</div>
+
+<!-- GAME OVER SCREEN -->
+<div id="gameOverScreen" class="screen hidden">
+    <div class="screen-content">
+        <div class="screen-header gameover">
+            <h1 class="title gameover-title">GAME OVER</h1>
+            <div class="title-accent red"></div>
+        </div>
+
+        <div class="screen-body gameover-body">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-label">FINAL SCORE</div>
+                    <div class="stat-value" id="finalScore">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-label">LEVEL REACHED</div>
+                    <div class="stat-value" id="finalLevel">1</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-label">ACCURACY</div>
+                    <div class="stat-value" id="finalAccuracy">0%</div>
+                </div>
+            </div>
+
+            <div class="grade-container">
+                <div class="grade-card">
+                    <div class="grade-icon" id="gradeIcon">🏆</div>
+                    <p class="grade-text" id="gradeText">S+ RANK!</p>
+                    <p class="grade-message" id="gradeMessage">Amazing performance!</p>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <div class="summary-item">
+                    <span class="summary-label">Total Shots:</span>
+                    <span class="summary-value" id="totalShotsDisplay">0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Ducks Hit:</span>
+                    <span class="summary-value" id="totalHitsDisplay">0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Play Time:</span>
+                    <span class="summary-value" id="playTimeDisplay">0s</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen-footer">
+            <button class="btn-restart" onclick="location.reload()">
+                <span class="btn-text">PLAY AGAIN</span>
+                <span class="btn-shine"></span>
+            </button>
+            <button class="btn-secondary" onclick="document.getElementById('startScreen').classList.remove('hidden'); document.getElementById('gameOverScreen').classList.add('hidden'); gameState = 'intro'; location.reload();">
+                <span class="btn-text">MAIN MENU</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- CANVAS & VIDEO -->
+<canvas id="game"></canvas>
+<video id="video" autoplay muted playsinline></video>
+
+<!-- CRT EFFECT -->
+<div id="crt"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
